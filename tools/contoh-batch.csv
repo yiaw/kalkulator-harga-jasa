@@ -1,0 +1,4 @@
+nama,jam,tarif_per_jam,biaya_operasional,margin_persen,diskon_persen,potongan_persen,uang_muka_persen,pembulatan_ke
+Landing page UMKM,10,50.000,100.000,20,,,50,
+Landing page lewat platform,10,50.000,100.000,20,,10,50,5000
+Logo sederhana,4,75.000,,10,5,,30,

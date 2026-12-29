@@ -102,6 +102,17 @@ node --test
 
 The tests cover the basic calculation, margin, discount, and down payment, gross-up of platform or tax deductions, zero cases, 100% discount, 100% down payment, rounding, rejection of negative input, 100% deduction, rounding multiples (including after gross-up, and rejection of negative or decimal multiples), non-numeric input, rupiah formatting, Indonesian number parsing (`50.000`, `Rp1.500.000`, `1,5`, rejection of non-numeric text), and the quote summary contents.
 
+## Comparing several quotes at once
+
+The web page calculates one quote at a time. To compare scenarios side by side (different rates, margins, or platform deductions), write them as rows in a CSV file and run the batch tool. It uses exactly the same formulas as `calc.js`, including gross-up and rounding the billed total up, and accepts Indonesian number formatting (`50.000`, `Rp1.500.000`, `1,5`):
+
+```bash
+python3 tools/hitung_batch.py tools/contoh-batch.csv
+python3 tools/test_hitung_batch.py
+```
+
+Columns: `nama,jam,tarif_per_jam,biaya_operasional,margin_persen,diskon_persen,potongan_persen,uang_muka_persen,pembulatan_ke`. Only `jam` and `tarif_per_jam` are required; empty optional columns count as 0. Invalid rows are reported with their line number while the other rows still calculate.
+
 ## Limitations
 
 - A simple calculation aid, **not tax, accounting, or financial advice**. Platform or tax deductions are modeled as a fixed percentage of the billed price (gross-up); actual tax rates, tiered deductions, and transfer fees are your responsibility to verify.
